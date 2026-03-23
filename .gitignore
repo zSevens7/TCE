@@ -1,0 +1,9 @@
+# Ignora arquivos de dados e planilhas do Excel
+*.xlsx
+*.xls
+*.csv
+
+# Ignora pastas de ambiente virtual do Python (caso você use)
+venv/
+env/
+__pycache__/

@@ -1,0 +1,31 @@
+====================================================================
+DOCUMENTAÇÃO E INSTRUÇÕES DE USO - BOT EXTRATOR TCE-SC
+Desenvolvido por: Gabriel
+====================================================================
+
+Olá, Kleber! Este é o manual rápido de uso da sua nova ferramenta de automação.
+
+--- 1. STATUS DO PROCESSAMENTO (Até o momento desta entrega) ---
+Para você ter uma ideia do funil de dados e do volume de trabalho que o robô já executou na sua base:
+* Total original da lista: 26.672 registros.
+* Fila real de processamento: 23.406 registros (O robô aplicou um filtro inteligente e já cortou os dados inúteis e CPFs não encontrados na base do TCE).
+* Sucessos validados (Ato, Paridade e VPNI): 931 clientes potenciais já encontrados com dados completos! (Nota: Este é um número parcial, pois o robô continuou rodando na minha máquina enquanto eu empacotava este sistema para você).
+
+--- 2. DESAFIOS TÉCNICOS E SOLUÇÕES APLICADAS ---
+* O Desafio do CAPTCHA: O portal do TCE-SC possui um sistema forte de bloqueio anti-robô (reCAPTCHA do Google). Isso faz com que a extração seja um pouco mais cadenciada, pois acelerar demais causaria o banimento permanente do IP. O script foi arquitetado para contornar isso de forma segura, pausando e aguardando intervenção humana apenas quando estritamente necessário.
+* A Alta Performance do PyMuPDF: Para compensar o tempo perdido com a segurança do site, implementei o motor PyMuPDF. Em vez de baixar os PDFs para o seu disco rígido e usar visualizadores lentos, o robô intercepta o PDF do Diário Oficial na rede, processa o texto diretamente na memória RAM e garimpa as palavras "VPNI" e "Paridade" em milissegundos.
+
+--- 3. COMO EXECUTAR O ROBÔ NO SEU COMPUTADOR ---
+Passo 1: Extraia todos os arquivos do .ZIP em uma pasta no seu computador.
+Passo 2: Dê um duplo clique no arquivo "executar.bat".
+Passo 3: O sistema fará uma varredura. Se você não tiver o Python instalado, a tela vai te avisar e fornecer o link de download (Lembre-se de marcar a caixinha "Add Python to PATH" durante a instalação).
+Passo 4: Se o Python estiver instalado, o .bat vai baixar os requisitos automaticamente e ligar o robô.
+
+--- 4. AVISOS IMPORTANTES DE OPERAÇÃO (LEIA ANTES DE RODAR) ---
+
+⚠️ SOM DO WINDOWS LIGADO: O robô é inteligente, mas não resolve o Captcha do Google sozinho. Deixe o volume do seu computador alto! Quando o site exigir verificação, o sistema emitirá 4 BIPS sonoros altos. Basta ir na tela do Chrome, clicar em "Sou humano", resolver o desafio das imagens, voltar na tela preta do robô e apertar ENTER para ele retomar o trabalho.
+
+⚠️ MANTENHA O EXCEL FECHADO: NUNCA deixe a planilha "professores_enriquecidos.xlsx" aberta no seu Excel enquanto o robô estiver trabalhando. O Windows bloqueia arquivos abertos e o robô não conseguirá salvar os novos CPFs capturados.
+
+⚠️ COMO PAUSAR O SISTEMA: Precisa desligar o computador? Vá na tela preta do robô e aperte as teclas "Ctrl + C" apenas uma vez. Ele vai salvar o progresso atual no Excel e fechar com segurança. Na próxima vez que você abrir o executar.bat, o robô vai ler a planilha e continuar exatamente de onde parou!
+====================================================================
